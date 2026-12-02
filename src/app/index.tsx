@@ -2,16 +2,9 @@ import { Text, View, StyleSheet } from "react-native";
 
 export default function Index() {
   return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
+        <View className="flex-1 bg-gray-100 px-5 pt-14">
+          <Text className="text-2xl font-bold text-gray-900"> Shopping List App </Text>
+        </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
