@@ -24,22 +24,22 @@ export default function AddItem() {
   return (
     <View className="p-4 bg-white mb-2 shadow-sm rounded-lg mx-2 mt-2">
       <TextInput
-        className="border-b border-gray-300 mb-3 p-2 text-base"
-        placeholder="Item Name"
-        value={name}
-        onChangeText={setName}
-      />
+            className="border-b border-gray-300 mb-3 p-2 text-base"
+            placeholder="Item Name"
+            value={name}
+            onChangeText={setName} />
+
       <TextInput
-        className="border-b border-gray-300 mb-3 p-2 text-base"
-        placeholder="Quantity (optional)"
-        value={quantity}
-        onChangeText={setQuantity}
-        keyboardType="numeric"
-      />
+            className="border-b border-gray-300 mb-3 p-2 text-base"
+            placeholder="Quantity (optional)"
+            value={quantity}
+            onChangeText={setQuantity}
+            keyboardType="numeric" />
+
       {error ? <Text className="text-red-500 mb-2">{error}</Text> : null}
-      <Pressable className="bg-green-500 p-3 rounded-lg items-center" onPress={handleAdd}>
-        <Text className="text-white font-bold text-base">Add Item</Text>
-      </Pressable>
+        <Pressable className="bg-green-500 p-3 rounded-lg items-center" onPress={handleAdd}>
+          <Text className="text-white font-bold text-base">Add Item</Text>
+       </Pressable>
     </View>
   );
 }
