@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { View, Pressable } from 'react-native';
+import Toast from "react-native-toast-message";
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { useDispatch } from 'react-redux';
 import { addItem } from '../store/shoppingSlice';
 import { AppDispatch } from '../store';
+import { validateItem } from '@/lib/validate';
 
 // creat the AddItem component
 export default function AddItem() {
@@ -14,16 +15,23 @@ export default function AddItem() {
   const [error, setError] = useState(''); // stores error messages when the user enters invalid info
   const dispatch = useDispatch<AppDispatch>(); // connect this component to redux so we can send actions to the store.
   
-  // function that runs when the user presses the Add item button
   const handleAdd = () => {
-    if (!name.trim()) {
-      setError('Item name cannot be empty');
+    // asks the checker if everything is okay
+    const problem = validateItem(name, quantity);
+    if (problem) {
+      setError(problem);
+      Toast.show({ type: "error", text1: "Oops!", text2: problem }); // red toast so the user notices.
       return;
     }
+
     dispatch(addItem({ name, quantity }));
-    setName('');
-    setQuantity('');
-    setError('');
+
+    // Green toast to say it worked
+    Toast.show({ type: "success", text1: "Added", text2: name.trim() });
+
+    setName("");
+    setQuantity("");
+    setError("");
   };
 
   // displays the Add Item form
@@ -35,14 +43,20 @@ export default function AddItem() {
              className="mb-3"
              placeholder="Item Name"
              value={name}
-             onChangeText={setName} />
+             onChangeText={(text) => {
+              setName(text);
+              if (error) setError(""); // hides the error as soon as the user starts fixing it 
+             }} />
 
       {/* input field where the user enters the item quantity */}
       <Input
             className="mb-3"
             placeholder="Quantity"
             value={quantity}
-            onChangeText={setQuantity}
+            onChangeText={(text) => {
+              setQuantity(text);
+              if (error) setError("");
+            }}
             keyboardType="numeric" />
 
       {/* displays the error message only when an error exists */}

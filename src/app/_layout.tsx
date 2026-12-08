@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { Stack } from "expo-router";
 import { Provider } from "react-redux";
+import Toast from "react-native-toast-message";
 import { store, initStore } from "../store";
 // @ts-ignore CSS imports are handled by the app bundler.
 import "../global.css";
@@ -26,6 +27,7 @@ export default function RootLayout() {
   return (
      <Provider store={store}>
        <Stack screenOptions={{ headerShown: false }} />;
+       <Toast />
     </Provider>
   );
 }
